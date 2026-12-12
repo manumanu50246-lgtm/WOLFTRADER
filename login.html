@@ -89,6 +89,11 @@ button {
     cursor: pointer;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .links {
     text-align: center;
     margin-top: 25px;
@@ -120,15 +125,20 @@ a {
     <div class="subtitle">INDIAN MARKET | NIFTY 50</div>
 
     <h2>Member Login</h2>
-    <form id="loginForm"></form> 
+
+    <form id="loginForm">
 
         <label>Email Address</label>
-        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="email" name="email"
+        placeholder="Enter Email" required>
 
         <label>Password</label>
-        <input type="password" name="password" placeholder="Enter Password" required>
+        <input type="password" name="password"
+        placeholder="Enter Password" required>
 
-        <button type="submit">LOGIN TO ACCOUNT</button>
+        <button type="submit" id="loginButton">
+            LOGIN TO ACCOUNT
+        </button>
 
     </form>
 
@@ -145,44 +155,62 @@ a {
 import { supabase } from "./supabase.js";
 
 const form = document.querySelector("#loginForm");
+const button = document.querySelector("#loginButton");
 
 form.addEventListener("submit", async (event) => {
-  event.preventDefault();
 
-  const email = document.querySelector('[name="email"]').value;
-  const password = document.querySelector('[name="password"]').value;
+    event.preventDefault();
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
+    button.disabled = true;
+    button.textContent = "LOGGING IN...";
 
-  if (error) {
-    alert(error.message);
-    return;
-  }
+    const email = form.elements["email"].value.trim();
+    const password = form.elements["password"].value;
 
-  const { data: profile, error: profileError } = await supabase
-    .from("profiles")
-    .select("role, approval_status")
-    .eq("id", data.user.id)
-    .single();
+    try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password
+        });
 
-  if (profileError) {
-    alert("Could not check account status.");
-    await supabase.auth.signOut();
-    return;
-  }
+        if (error) {
+            alert(error.message);
+            return;
+        }
 
-  if (profile.approval_status !== "approved") {
-    alert("Your account is waiting for approval.");
-    await supabase.auth.signOut();
-    return;
-  }
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("role, approval_status")
+            .eq("id", data.user.id)
+            .single();
 
-  window.location.href = profile.role === "admin"
-    ? "./admin.html"
-    : "./dashboard.html";
+        if (profileError || !profile) {
+            alert("Could not check account status.");
+            await supabase.auth.signOut();
+            return;
+        }
+
+        if (profile.approval_status !== "approved") {
+            alert("Your account is waiting for approval.");
+            await supabase.auth.signOut();
+            return;
+        }
+
+        if (profile.role === "admin") {
+            window.location.href = "./admin.html";
+        } else {
+            window.location.href = "./dashboard.html";
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("Something went wrong. Please try again.");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "LOGIN TO ACCOUNT";
+    }
+
 });
 </script>
 
