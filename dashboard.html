@@ -24,7 +24,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #57431f;
+    border-bottom: 1px solid #70572b;
 }
 
 .logo {
@@ -47,9 +47,9 @@ header {
     padding: 45px 7%;
 }
 
-h1 {
+h1, h2 {
     color: #e8cb7c;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
 }
 
 .subtitle {
@@ -65,20 +65,15 @@ h1 {
     margin-bottom: 25px;
 }
 
-.card h2 {
-    color: #e8cb7c;
-    margin-bottom: 15px;
+.card p {
+    color: #aaa;
+    line-height: 1.8;
 }
 
 .status {
-    color: #d6b45c;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.locked {
-    color: #aaa;
-    line-height: 1.8;
+    color: #d6b45c !important;
+    font-size: 13px;
+    margin-bottom: 12px;
 }
 
 footer {
@@ -106,119 +101,113 @@ footer {
 
 <header>
     <div class="logo">◇ WOLFTRADER</div>
-    <a class="logout" href="login.html" id="logout">LOGOUT</a>
+    <a class="logout" href="#" id="logout">LOGOUT</a>
 </header>
 
 <main class="container">
 
     <h1>Member Dashboard</h1>
-    <p class="subtitle">Welcome to WOLFTRADER Nifty Market Updates.</p>
+    <p class="subtitle">
+        Welcome to WOLFTRADER, <span id="memberName">Member</span>.
+    </p>
 
-    <div class="card">
+    <section class="card">
         <h2>Account Status</h2>
-        <p class="status">MEMBER DASHBOARD PREVIEW</p>
-        <p class="locked">
-            Your approved account will provide access to
-            published Nifty market updates.
+        <p class="status">APPROVED MEMBER</p>
+        <p>Your account is active and approved.</p>
+    </section>
+
+    <section class="card">
+        <h2>Market Education</h2>
+        <p>
+            Educational market updates will be displayed here.
+            Please understand market risks before making any
+            financial decisions.
         </p>
-    </div>
+    </section>
 
-    <div class="card">
-        <h2>Market Signals</h2>
-
-<script type="module">
-import { supabase } from "./supabase.js";
-
-async function loadSignals() {
-  const container = document.querySelector("#signalsList");
-  if (!container) return;
-
-  const { data, error } = await supabase
-    .from("signals")
-    .select("id, direction, message, created_at")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    container.textContent = "Unable to load signals.";
-    return;
-  }
-
-  container.innerHTML = "";
-
-  if (!data || data.length === 0) {
-    container.textContent = "No signals published yet.";
-    return;
-  }
-
-  data.forEach((signal) => {
-    const card = document.createElement("div");
-    const heading = document.createElement("h3");
-    const message = document.createElement("p");
-
-    heading.textContent = signal.direction;
-    message.textContent = signal.message || "";
-
-    card.append(heading, message);
-    container.appendChild(card);
-  });
-}
-
-loadSignals();
-</script>
-
-        <p class="locked">
-            No live signals are displayed in this preview.
-            Published updates will appear here after secure
-            member access is connected.
-        </p>
-    </div>
-
-    <div class="card">
+    <section class="card">
         <h2>Notifications</h2>
-        <p class="locked">
-            New signal notifications will appear here.
+        <p id="notification">
+            No new notifications.
         </p>
-    </div>
+    </section>
 
 </main>
 
 <footer>
     WOLFTRADER | Indian Market | Nifty 50
-    <p>Trading involves market risk.</p>
+    <p>Not SEBI registered. Educational purposes only.
+    Trading involves market risk.</p>
 </footer>
 
 <script type="module">
 import { supabase } from "./supabase.js";
 
-const { data: { session } } = await supabase.auth.getSession();
+// Check login session
+const { data: { session }, error: sessionError } =
+    await supabase.auth.getSession();
 
-if (!session) {
-  window.location.replace("./login.html");
-} else {
-  const { data: profile, error } = await supabase
-    .from("profiles")
-    .select("role, approval_status, full_name")
-    .eq("id", session.user.id)
-    .single();
-
-  if (error || !profile || profile.approval_status !== "approved" || profile.role !== "member") {
-    alert("Access not approved.");
-    await supabase.auth.signOut();
+if (sessionError || !session) {
     window.location.replace("./login.html");
-  } else {
-    const name = document.querySelector("#memberName");
-    if (name) name.textContent = profile.full_name;
-  }
+} else {
+
+    // Check member approval
+    const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("role, approval_status, full_name")
+        .eq("id", session.user.id)
+        .single();
+
+    if (
+        error ||
+        !profile ||
+        profile.approval_status !== "approved" ||
+        profile.role !== "member"
+    ) {
+        alert("Your account is not approved.");
+        await supabase.auth.signOut();
+        window.location.replace("./login.html");
+
+    } else {
+
+        // Display member name
+        document.querySelector("#memberName").textContent =
+            profile.full_name || "Member";
+    }
 }
 
-document.querySelector("#logout")?.addEventListener("click", async (event) => {
-  event.preventDefault();
-  await supabase.auth.signOut();
-  window.location.replace("./login.html");
-});
+// Logout and save activity
+document.querySelector("#logout").addEventListener(
+    "click",
+    async (event) => {
+
+        event.preventDefault();
+
+        if (!session) {
+            window.location.replace("./login.html");
+            return;
+        }
+
+        const { error: activityError } = await supabase
+            .from("user_activity")
+            .insert({
+                user_id: session.user.id,
+                action: "logout"
+            });
+
+        if (activityError) {
+            alert("Logout history could not be saved: " +
+                activityError.message);
+            return;
+        }
+
+        await supabase.auth.signOut();
+
+        window.location.replace("./login.html");
+    }
+);
 </script>
-</body>
-</html>
 
 </body>
 </html>
