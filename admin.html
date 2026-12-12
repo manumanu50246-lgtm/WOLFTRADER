@@ -5,78 +5,108 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WOLFTRADER | Admin Dashboard</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#080808;color:white;font-family:Arial,sans-serif}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif}
 header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #70572b}
-.logo{color:#e8cb7c;font-size:24px;letter-spacing:2px}
-button{cursor:pointer;padding:10px 16px;border:0;border-radius:4px;font-weight:bold}
-.logout{background:transparent;border:1px solid #d6b45c;color:#e8cb7c}
-.container{padding:40px 7%}
+.logo{color:#e8cb7c;font-size:24px;letter-spacing:2px;font-weight:bold}
+.container{padding:35px 7%}
 h1,h2{color:#e8cb7c;margin-bottom:18px}
-.subtitle{color:#999;margin-bottom:30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px}
-.card{background:#151515;border:1px solid #70572b;border-radius:8px;padding:24px;margin-bottom:25px}
+.subtitle{color:#999;margin-bottom:28px}
+.card{background:#151515;border:1px solid #70572b;border-radius:8px;padding:22px;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
 .stat-number{color:#e8cb7c;font-size:30px;margin-top:12px}
 input,select,textarea{width:100%;padding:12px;margin:8px 0 16px;background:#090909;color:white;border:1px solid #70572b;border-radius:4px}
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:100px;resize:vertical}
+button{cursor:pointer;padding:10px 16px;border:0;border-radius:4px;font-weight:bold}
 .gold{background:#d6b45c;color:#080808}
+.logout{background:transparent;border:1px solid #d6b45c;color:#e8cb7c}
+.approve{background:#176b3a;color:white;margin-right:5px}
+.reject{background:#9b2525;color:white}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:600px}
 th,td{padding:13px;text-align:left;border-bottom:1px solid #333}
 th{color:#e8cb7c}
-.approve{background:#176b3a;color:white;margin-right:5px}
-.reject{background:#9b2525;color:white}
-.status{color:#e8cb7c}
-.message{color:#aaa;padding:12px 0;line-height:1.6}
+.message{color:#ccc;padding-top:12px;line-height:1.6}
 .activity-row{border-bottom:1px solid #333;padding:13px 0;color:#ccc;line-height:1.7}
-footer{text-align:center;padding:25px;color:#777;border-top:1px solid #332919;font-size:12px}
-@media(max-width:700px){.stats{grid-template-columns:1fr}header{gap:15px;flex-wrap:wrap}.container{padding:30px 5%}}
+footer{text-align:center;padding:25px;color:#888;border-top:1px solid #332919;font-size:12px}
+@media(max-width:700px){
+.stats{grid-template-columns:1fr}
+header{gap:15px;flex-wrap:wrap}
+.container{padding:25px 5%}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">◇ WOLFTRADER</div>
- <button class="logout" id="logout">LOGOUT</button>
+  <div class="logo">◇ WOLFTRADER</div>
+  <button class="logout" id="logout">LOGOUT</button>
 </header>
 
 <main class="container">
+
 <h1>Admin Dashboard</h1>
 <p class="subtitle">Welcome, Manoj. Manage your platform here.</p>
 
 <section class="stats">
- <div class="card"><h3>Total Users</h3><div class="stat-number" id="totalUsers">0</div></div>
- <div class="card"><h3>Pending Approvals</h3><div class="stat-number" id="pendingUsers">0</div></div>
- <div class="card"><h3>Approved Members</h3><div class="stat-number" id="approvedUsers">0</div></div>
+  <div class="card">
+    <h3>Total Members</h3>
+    <div class="stat-number" id="totalUsers">0</div>
+  </div>
+  <div class="card">
+    <h3>Pending Approvals</h3>
+    <div class="stat-number" id="pendingUsers">0</div>
+  </div>
+  <div class="card">
+    <h3>Approved Members</h3>
+    <div class="stat-number" id="approvedUsers">0</div>
+  </div>
 </section>
 
 <section class="card">
 <h2>User Management</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="usersList"><tr><td colspan="4">Loading users...</td></tr></tbody>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="usersList">
+<tr><td colspan="4">Loading users...</td></tr>
+</tbody>
 </table>
 </div>
 </section>
 
 <section class="card">
-<h2>Publish NIFTY 50 Educational update_details</h2>
+<h2>Publish Educational Market Update</h2>
+
 <form id="publishForm">
+
 <label>Market</label>
 <input id="market" type="text" placeholder="Example: NIFTY 50" required>
-<label>update_details Type</label>
+
+<label>Update Type</label>
 <select id="direction" required>
 <option value="">Select update type</option>
-<option value="BUY">BUY</option>
-<option value="SELL">SELL</option>
 <option value="MARKET UPDATE">MARKET UPDATE</option>
+<option value="EDUCATIONAL NOTE">EDUCATIONAL NOTE</option>
 </select>
+
 <label>Update Details</label>
 <textarea id="updateText" placeholder="Enter educational market information" required></textarea>
-<button class="gold" type="submit">PUBLISH UPDATE</button>
+
+<button class="gold" id="publishButton" type="submit">PUBLISH UPDATE</button>
+
 </form>
+
 <p class="message" id="publishMessage"></p>
 </section>
 
@@ -84,18 +114,36 @@ footer{text-align:center;padding:25px;color:#777;border-top:1px solid #332919;fo
 <h2>Published Updates History</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Market</th><th>Type</th><th>Details</th><th>Date & Time</th></tr></thead>
-<tbody id="publishedHistory"><tr><td colspan="4">Loading history...</td></tr></tbody>
+<thead>
+<tr>
+<th>Market</th>
+<th>Type</th>
+<th>Details</th>
+<th>Date & Time</th>
+</tr>
+</thead>
+<tbody id="publishedHistory">
+<tr><td colspan="4">Loading history...</td></tr>
+</tbody>
 </table>
 </div>
 </section>
 
 <section class="card">
-<h2>Member BUY/SELL Selection History</h2>
+<h2>Member Selection History</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Member</th><th>Market</th><th>Selection</th><th>Date & Time</th></tr></thead>
-<tbody id="memberHistory"><tr><td colspan="4">Loading history...</td></tr></tbody>
+<thead>
+<tr>
+<th>Member</th>
+<th>Market</th>
+<th>Selection</th>
+<th>Date & Time</th>
+</tr>
+</thead>
+<tbody id="memberHistory">
+<tr><td colspan="4">Loading history...</td></tr>
+</tbody>
 </table>
 </div>
 </section>
@@ -104,276 +152,357 @@ footer{text-align:center;padding:25px;color:#777;border-top:1px solid #332919;fo
 <h2>Login / Logout Activity</h2>
 <div id="activityList">Loading activity...</div>
 </section>
+
 </main>
 
 <footer>
-WOLFTRADER | NIFTY 50
-<p>Educational purposes only. Not SEBI registered. Market risk applies.</p>
+WOLFTRADER
+<p>Educational purposes only. Not SEBI registered. No investment recommendations.</p>
 </footer>
 
 <script type="module">
 import { supabase } from "./supabase.js";
 
 let session = null;
+
 const $ = id => document.getElementById(id);
 
-function addCell(row, value) {
- const cell = document.createElement("td");
- cell.textContent = value ?? "";
- row.appendChild(cell);
+function addCell(row,value){
+  const cell=document.createElement("td");
+  cell.textContent=value ?? "";
+  row.appendChild(cell);
 }
 
-function dateText(value) {
- return value ? new Date(value).toLocaleString() : "—";
+function dateText(value){
+  return value ? new Date(value).toLocaleString() : "—";
 }
 
-async function startAdmin() {
- const {data,error} = await supabase.auth.getSession();
-
- if(error || !data.session) {
-  window.location.replace("./login.html");
-  return;
- }
-
- session = data.session;
-
- const {data:admin,error:adminError} = await supabase
-  .from("profiles")
-  .select("role,approval_status")
-  .eq("id",session.user.id)
-  .single();
-
- if(adminError || !admin || admin.role !== "admin" ||
-    admin.approval_status !== "approved") {
-  alert("Admin access only.");
-  await supabase.auth.signOut();
-  window.location.replace("./login.html");
-  return;
- }
-
- await Promise.all([
-  loadUsers(),
-  loadPublishedHistory(),
-  loadMemberHistory(),
-  loadActivity()
- ]);
+function showRowMessage(body,message,colspan=4){
+  body.replaceChildren();
+  const row=document.createElement("tr");
+  const cell=document.createElement("td");
+  cell.colSpan=colspan;
+  cell.textContent=message;
+  row.appendChild(cell);
+  body.appendChild(row);
 }
 
-async function loadUsers() {
- const body = $("usersList");
- const {data:users,error} = await supabase
-  .from("profiles")
-  .select("id,full_name,email,role,approval_status")
-  .order("full_name");
+async function startAdmin(){
 
- if(error) {
-  body.textContent = "Error: " + error.message;
-  return;
- }
+  const {data,error}=await supabase.auth.getSession();
 
- const members = (users || []).filter(u => u.role !== "admin");
- $("totalUsers").textContent = members.length;
- $("pendingUsers").textContent =
-  members.filter(u => u.approval_status === "pending").length;
- $("approvedUsers").textContent =
-  members.filter(u => u.approval_status === "approved").length;
-
- body.replaceChildren();
-
- if(!members.length) {
-  body.innerHTML = "<tr><td colspan='4'>No members found.</td></tr>";
-  return;
- }
-
- members.forEach(user => {
-  const row = document.createElement("tr");
-  addCell(row,user.full_name || "Member");
-  addCell(row,user.email);
-  addCell(row,user.approval_status);
-
-  const action = document.createElement("td");
-
-  if(user.approval_status === "pending") {
-   const approve = document.createElement("button");
-   approve.textContent = "Approve";
-   approve.className = "approve";
-   approve.onclick = () => updateStatus(user.id,"approved");
-
-   const reject = document.createElement("button");
-   reject.textContent = "Reject";
-   reject.className = "reject";
-   reject.onclick = () => updateStatus(user.id,"rejected");
-
-   action.append(approve,reject);
-  } else {
-   action.textContent = "No action";
+  if(error || !data.session){
+    window.location.replace("./login.html");
+    return;
   }
 
-  row.appendChild(action);
-  body.appendChild(row);
- });
+  session=data.session;
+
+  const {data:admin,error:adminError}=await supabase
+    .from("profiles")
+    .select("role,approval_status")
+    .eq("id",session.user.id)
+    .single();
+
+  if(adminError || !admin ||
+     admin.role!=="admin" ||
+     admin.approval_status!=="approved"){
+
+    alert("Admin access only.");
+    await supabase.auth.signOut();
+    window.location.replace("./login.html");
+    return;
+  }
+
+  await Promise.all([
+    loadUsers(),
+    loadPublishedHistory(),
+    loadMemberHistory(),
+    loadActivity()
+  ]);
 }
 
-async function updateStatus(userId,status) {
- if(!confirm("Change member status to " + status + "?")) return;
+async function loadUsers(){
 
- const {error} = await supabase
-  .from("profiles")
-  .update_details({approval_status:status})
-  .eq("id",userId);
+  const body=$("usersList");
 
- if(error) {
-  alert(error.message);
-  return;
- }
+  const {data:users,error}=await supabase
+    .from("profiles")
+    .select("id,full_name,email,role,approval_status")
+    .order("full_name");
 
- await loadUsers();
+  if(error){
+    showRowMessage(body,"Could not load users: "+error.message);
+    return;
+  }
+
+  const members=(users || []).filter(u=>u.role!=="admin");
+
+  $("totalUsers").textContent=members.length;
+  $("pendingUsers").textContent=
+    members.filter(u=>u.approval_status==="pending").length;
+  $("approvedUsers").textContent=
+    members.filter(u=>u.approval_status==="approved").length;
+
+  body.replaceChildren();
+
+  if(!members.length){
+    showRowMessage(body,"No members found.");
+    return;
+  }
+
+  members.forEach(user=>{
+
+    const row=document.createElement("tr");
+
+    addCell(row,user.full_name || "Member");
+    addCell(row,user.email);
+    addCell(row,user.approval_status);
+
+    const action=document.createElement("td");
+
+    if(user.approval_status==="pending"){
+
+      const approve=document.createElement("button");
+      approve.textContent="Approve";
+      approve.className="approve";
+      approve.onclick=()=>updateStatus(user.id,"approved");
+
+      const reject=document.createElement("button");
+      reject.textContent="Reject";
+      reject.className="reject";
+      reject.onclick=()=>updateStatus(user.id,"rejected");
+
+      action.append(approve,reject);
+
+    }else{
+      action.textContent="No action";
+    }
+
+    row.appendChild(action);
+    body.appendChild(row);
+  });
 }
 
-$("publishForm").addEventListener("submit",async event => {
- event.preventDefault();
+async function updateStatus(userId,status){
 
- const market = $("market").value.trim();
- const direction = $("direction").value;
- const update = $("updateText").value.trim();
+  if(!confirm("Change member status to "+status+"?")) return;
 
- const {error} = await supabase.from("signals").insert({
-  market,
-  direction,
-  update
- });
+  const {error}=await supabase
+    .from("profiles")
+    .update({approval_status:status})
+    .eq("id",userId);
 
- if(error) {
-  $("publishMessage").textContent = "Publish failed: " + error.message;
-  return;
- }
+  if(error){
+    alert("Update failed: "+error.message);
+    return;
+  }
 
- $("publishMessage").textContent = "Update published successfully.";
- $("publishForm").reset();
- await loadPublishedHistory();
+  alert("Member status updated.");
+  await loadUsers();
+}
+
+$("publishForm").addEventListener("submit",async event=>{
+
+  event.preventDefault();
+
+  const market=$("market").value.trim();
+  const direction=$("direction").value;
+  const updateDetails=$("updateText").value.trim();
+  const button=$("publishButton");
+
+  if(!market || !direction || !updateDetails){
+    $("publishMessage").textContent="Please fill all fields.";
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="PUBLISHING...";
+  $("publishMessage").textContent="";
+
+  const {error}=await supabase
+    .from("signals")
+    .insert({
+      market:market,
+      direction:direction,
+      update_details:updateDetails
+    });
+
+  button.disabled=false;
+  button.textContent="PUBLISH UPDATE";
+
+  if(error){
+    $("publishMessage").textContent=
+      "Publish failed: "+error.message;
+    return;
+  }
+
+  $("publishMessage").textContent="Educational update published successfully.";
+
+  $("publishForm").reset();
+
+  await loadPublishedHistory();
 });
 
-async function loadPublishedHistory() {
- const body = $("publishedHistory");
- const {data,error} = await supabase
-  .from("signals")
-  .select("market,direction,update,created_at")
-  .order("created_at",{ascending:false})
-  .limit(100);
+async function loadPublishedHistory(){
 
- if(error) {
-  body.innerHTML = "";
-  const row = document.createElement("tr");
-  addCell(row,"Could not load: " + error.message);
-  body.appendChild(row);
-  return;
- }
+  const body=$("publishedHistory");
 
- body.replaceChildren();
+  const {data,error}=await supabase
+    .from("signals")
+    .select("market,direction,update_details,created_at")
+    .order("created_at",{ascending:false})
+    .limit(100);
 
- if(!data?.length) {
-  body.innerHTML = "<tr><td colspan='4'>No published updates yet.</td></tr>";
-  return;
- }
+  if(error){
+    showRowMessage(body,"Could not load: "+error.message);
+    return;
+  }
 
- data.forEach(item => {
-  const row = document.createElement("tr");
-  addCell(row,item.market);
-  addCell(row,item.direction);
-  addCell(row,item.update_details);
-  addCell(row,dateText(item.created_at));
-  body.appendChild(row);
- });
-}
-
-async function loadMemberHistory() {
- const body = $("memberHistory");
- const {data:logs,error} = await supabase
-  .from("member_signal_activity")
-  .select("user_id,market,direction,created_at")
-  .order("created_at",{ascending:false})
-  .limit(100);
-
- if(error) {
   body.replaceChildren();
-  const row = document.createElement("tr");
-  addCell(row,"Could not load: " + error.message);
-  body.appendChild(row);
-  return;
- }
 
- body.replaceChildren();
+  if(!data || data.length===0){
+    showRowMessage(body,"No published updates yet.");
+    return;
+  }
 
- if(!logs?.length) {
-  body.innerHTML = "<tr><td colspan='4'>No member selections recorded yet.</td></tr>";
-  return;
- }
+  data.forEach(item=>{
 
- const {data:profiles} = await supabase
-  .from("profiles")
-  .select("id,full_name,email");
+    const row=document.createElement("tr");
 
- const map = new Map((profiles || []).map(p => [p.id,p]));
+    addCell(row,item.market);
+    addCell(row,item.direction);
+    addCell(row,item.update_details);
+    addCell(row,dateText(item.created_at));
 
- logs.forEach(log => {
-  const member = map.get(log.user_id);
-  const row = document.createElement("tr");
-  addCell(row,member?.full_name || member?.email || "Member");
-  addCell(row,log.market);
-  addCell(row,log.direction);
-  addCell(row,dateText(log.created_at));
-  body.appendChild(row);
- });
-}
-
-async function loadActivity() {
- const area = $("activityList");
- const {data:logs,error} = await supabase
-  .from("user_activity")
-  .select("user_id,action,created_at")
-  .order("created_at",{ascending:false})
-  .limit(100);
-
- if(error) {
-  area.textContent = "Could not load activity: " + error.message;
-  return;
- }
-
- if(!logs?.length) {
-  area.textContent = "No activity records yet.";
-  return;
- }
-
- const {data:profiles} = await supabase
-  .from("profiles")
-  .select("id,full_name,email");
-
- const map = new Map((profiles || []).map(p => [p.id,p]));
- area.replaceChildren();
-
- logs.forEach(log => {
-  const p = map.get(log.user_id);
-  const item = document.createElement("div");
-  item.className = "activity-row";
-  item.textContent =
-   (p?.full_name || p?.email || "Member") + " — " +
-   log.action.toUpperCase() + " — " + dateText(log.created_at);
-  area.appendChild(item);
- });
-}
-
-$("logout").addEventListener("click",async () => {
- if(session) {
-  await supabase.from("user_activity").insert({
-   user_id:session.user.id,
-   action:"logout"
+    body.appendChild(row);
   });
- }
- await supabase.auth.signOut();
- window.location.replace("./login.html");
+}
+
+async function loadMemberHistory(){
+
+  const body=$("memberHistory");
+
+  const {data:logs,error}=await supabase
+    .from("member_signal_activity")
+    .select("user_id,market,direction,created_at")
+    .order("created_at",{ascending:false})
+    .limit(100);
+
+  if(error){
+    showRowMessage(body,"Could not load: "+error.message);
+    return;
+  }
+
+  body.replaceChildren();
+
+  if(!logs || logs.length===0){
+    showRowMessage(body,"No member selections recorded yet.");
+    return;
+  }
+
+  const {data:profiles,error:profileError}=await supabase
+    .from("profiles")
+    .select("id,full_name,email");
+
+  if(profileError){
+    showRowMessage(body,"Could not load member names: "+profileError.message);
+    return;
+  }
+
+  const profileMap=new Map(
+    (profiles || []).map(p=>[p.id,p])
+  );
+
+  logs.forEach(log=>{
+
+    const member=profileMap.get(log.user_id);
+    const row=document.createElement("tr");
+
+    addCell(row,member?.full_name || member?.email || "Member");
+    addCell(row,log.market);
+    addCell(row,log.direction);
+    addCell(row,dateText(log.created_at));
+
+    body.appendChild(row);
+  });
+}
+
+async function loadActivity(){
+
+  const area=$("activityList");
+
+  const {data:logs,error}=await supabase
+    .from("user_activity")
+    .select("user_id,action,created_at")
+    .order("created_at",{ascending:false})
+    .limit(100);
+
+  if(error){
+    area.textContent="Could not load activity: "+error.message;
+    return;
+  }
+
+  area.replaceChildren();
+
+  if(!logs || logs.length===0){
+    area.textContent="No activity records yet.";
+    return;
+  }
+
+  const {data:profiles,error:profileError}=await supabase
+    .from("profiles")
+    .select("id,full_name,email");
+
+  if(profileError){
+    area.textContent="Could not load member details: "+profileError.message;
+    return;
+  }
+
+  const profileMap=new Map(
+    (profiles || []).map(p=>[p.id,p])
+  );
+
+  logs.forEach(log=>{
+
+    const profile=profileMap.get(log.user_id);
+    const item=document.createElement("div");
+
+    item.className="activity-row";
+
+    item.textContent=
+      (profile?.full_name || profile?.email || "Member")+
+      " — "+String(log.action).toUpperCase()+
+      " — "+dateText(log.created_at);
+
+    area.appendChild(item);
+  });
+}
+
+$("logout").addEventListener("click",async()=>{
+
+  const button=$("logout");
+  button.disabled=true;
+
+  if(session){
+    const {error:activityError}=await supabase
+      .from("user_activity")
+      .insert({
+        user_id:session.user.id,
+        action:"logout"
+      });
+
+    if(activityError){
+      console.error("Logout history error:",activityError.message);
+    }
+  }
+
+  await supabase.auth.signOut();
+  window.location.replace("./login.html");
 });
 
 startAdmin();
 </script>
+
 </body>
 </html>
