@@ -4,155 +4,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WOLFTRADER | Admin Panel</title>
+<title>WOLFTRADER | Admin Dashboard</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
 header {
-    padding: 22px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #70572b;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #70572b;
 }
 
 .logo {
-    color: #e8cb7c;
-    font-family: Georgia, serif;
-    font-size: 24px;
-    letter-spacing: 2px;
-}
-
-.container {
-    padding: 40px 6%;
-}
-
-h1, h2 {
-    color: #e8cb7c;
-    margin-bottom: 20px;
-}
-
-.subtitle {
-    color: #999;
-    margin-bottom: 30px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 35px;
-}
-
-.card {
-    background: #151515;
-    border: 1px solid #70572b;
-    border-radius: 8px;
-    padding: 25px;
-    margin-bottom: 25px;
-}
-
-.card h3 {
-    color: #aaa;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.number {
-    color: #e8cb7c;
-    font-size: 30px;
-    font-weight: bold;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0 18px;
-    background: #080808;
-    color: white;
-    border: 1px solid #70572b;
-    border-radius: 5px;
-}
-
-textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-label {
-    color: #ccc;
-    font-size: 13px;
+  color: #e8cb7c;
+  font-size: 24px;
+  letter-spacing: 2px;
+  font-family: Georgia, serif;
 }
 
 button {
-    padding: 11px 18px;
-    background: linear-gradient(120deg, #f4df9a, #b58a32);
-    color: #080808;
-    border: none;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 4px;
+  cursor: pointer;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
 }
 
-.secondary {
-    background: transparent;
-    border: 1px solid #d6b45c;
-    color: #e8cb7c;
+.logout {
+  background: transparent;
+  border: 1px solid #d6b45c;
+  color: #e8cb7c;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 550px;
+.container {
+  padding: 40px 7%;
 }
 
-th, td {
-    padding: 15px;
-    border-bottom: 1px solid #332919;
-    text-align: left;
-    font-size: 13px;
+h1, h2 {
+  color: #e8cb7c;
+  margin-bottom: 18px;
 }
 
-th {
-    color: #e8cb7c;
+.subtitle {
+  color: #999;
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: #151515;
+  border: 1px solid #70572b;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 25px;
+}
+
+.stat-number {
+  color: #e8cb7c;
+  font-size: 30px;
+  margin-top: 12px;
 }
 
 .table-wrap {
-    overflow-x: auto;
+  overflow-x: auto;
 }
 
-.note {
-    color: #999;
-    font-size: 12px;
-    line-height: 1.7;
-    margin-top: 12px;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
 }
 
-@media(max-width: 700px) {
-    .stats {
-        grid-template-columns: 1fr;
-    }
+th, td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
 
-    header {
-        gap: 15px;
-        flex-wrap: wrap;
-    }
+th {
+  color: #e8cb7c;
+}
 
-    .container {
-        padding: 25px 5%;
-    }
+.approve {
+  background: #176b3a;
+  color: white;
+  margin-right: 5px;
+}
+
+.reject {
+  background: #9b2525;
+  color: white;
+}
+
+.status {
+  color: #e8cb7c;
+}
+
+.message {
+  color: #aaa;
+  padding: 12px 0;
+}
+
+.activity-row {
+  border-bottom: 1px solid #333;
+  padding: 13px 0;
+  color: #ccc;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  border-top: 1px solid #332919;
+  font-size: 12px;
+}
+
+@media(max-width:700px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .container {
+    padding: 30px 5%;
+  }
 }
 </style>
 </head>
@@ -160,546 +158,298 @@ th {
 <body>
 
 <header>
-    <div class="logo">◇ WOLFTRADER</div>
-    <span style="color:#e8cb7c;">ADMIN PANEL</span>
+  <div class="logo">◇ WOLFTRADER</div>
+  <button class="logout" id="logout">LOGOUT</button>
 </header>
 
 <main class="container">
 
-    <h1>Admin Dashboard</h1>
-    <p class="subtitle">Welcome, Manoj. Manage your platform here.</p>
+  <h1>Admin Dashboard</h1>
+  <p class="subtitle">Welcome, Manoj. Manage your platform here.</p>
 
-    <div class="stats">
-        <div class="card">
-            <h3>Total Users</h3>
-            <div class="number">0</div>
-        </div>
-
-        <div class="card">
-            <h3>Pending Approvals</h3>
-            <div class="number">0</div>
-        </div>
-
-        <div class="card">
-            <h3>Active Users</h3>
-            <div class="number">0</div>
-        </div>
+  <section class="stats">
+    <div class="card">
+      <h3>Total Users</h3>
+      <div class="stat-number" id="totalUsers">0</div>
     </div>
 
-    <section class="card">
-        <h2>User Management</h2>
+    <div class="card">
+      <h3>Pending Approvals</h3>
+      <div class="stat-number" id="pendingUsers">0</div>
+    </div>
 
-        <div class="table-wrap">
-            <table>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-                <tr>
-                    <td>Sample User</td>
-                    <td>sample@email.com</td>
-                    <td>Pending</td>
-                    <td>
-                        <button onclick="alert('Backend approval will be connected next.')">Approve</button>
-                        <button class="secondary" onclick="alert('Backend rejection will be connected next.')">Reject</button>
-                    </td>
-                </tr>
-            </table>
-        </div>
-        <p class="note">Sample preview only. Real registered users will appear after backend connection.</p>
-    </section>
+    <div class="card">
+      <h3>Approved Members</h3>
+      <div class="stat-number" id="approvedUsers">0</div>
+    </div>
+  </section>
 
-    <section class="card">
-        <h2>Publish Nifty Update</h2>
+  <section class="card">
+    <h2>User Management</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="usersList">
+          <tr><td colspan="4">Loading users...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-        <form onsubmit="event.preventDefault(); alert('Signal publishing backend will be connected next.');">
-            <label>Signal Type</label>
-            <select required>
-                <option value="">Select signal</option>
-                <option>BUY</option>
-                <option>SELL</option>
+  <section class="card">
+    <h2>User Activity</h2>
+    <p class="message">
+      Login and logout records saved by the platform.
+    </p>
+    <div id="activityList">Loading activity...</div>
+  </section>
 
-<script type="module">
-import { supabase } from "./supabase.js";
-
-const signalForm = document.querySelector("#signalForm");
-
-if (signalForm) {
-  signalForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const direction = document.querySelector("#direction").value;
-    const message = document.querySelector("#message").value;
-
-    const { error } = await supabase
-      .from("signals")
-      .insert({
-        direction: direction,
-        message: message
-      });
-
-    if (error) {
-      alert(error.message);
-    } else {
-      alert("Signal published successfully!");
-      signalForm.reset();
-    }
-  });
-}
-</script>
-
-            </select>
-
-            <label>Market</label>
-            <input value="NIFTY 50" readonly>
-
-            <label>Market Update</label>
-            <textarea placeholder="Enter educational market update..." required></textarea>
-
-            <button type="submit">PUBLISH UPDATE</button>
-        </form>
-    </section>
-
-    <section class="card">
-        <h2>User Activity</h2>
-        <p class="note">
-            Login time, logout time, active sessions and account
-            status will appear here after backend integration.
-        </p>
-    </section>
-
-    <section class="card">
-        <h2>Account Management</h2>
-        <p class="note">
-            Admin can deactivate or remove accounts and revoke
-            their active sessions after backend integration.
-        </p>
-    </section>
+  <section class="card">
+    <h2>Market Education</h2>
+    <p class="message">
+      Educational NIFTY 50 market updates can be added here
+      after the update database structure is connected.
+    </p>
+    <p class="message">
+      This platform does not provide personalized buy or sell
+      recommendations.
+    </p>
+  </section>
 
 </main>
 
+<footer>
+  WOLFTRADER | NIFTY 50
+  <p>Not SEBI registered. Educational purposes only. Market risk applies.</p>
+</footer>
+
 <script type="module">
 import { supabase } from "./supabase.js";
 
-const { data: { session } } = await supabase.auth.getSession();
+const usersList = document.getElementById("usersList");
+const activityList = document.getElementById("activityList");
 
-if (!session) {
-  window.location.replace("./login.html");
-} else {
-  const { data: profile, error } = await supabase
+let currentSession = null;
+
+async function startAdmin() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace("./login.html");
+    return;
+  }
+
+  currentSession = data.session;
+
+  const { data: admin, error: adminError } = await supabase
     .from("profiles")
     .select("role, approval_status")
-    .eq("id", session.user.id)
+    .eq("id", currentSession.user.id)
     .single();
 
-  if (error || !profile || profile.role !== "admin" || profile.approval_status !== "approved") {
+  if (
+    adminError ||
+    !admin ||
+    admin.role !== "admin" ||
+    admin.approval_status !== "approved"
+  ) {
     alert("Admin access only.");
     await supabase.auth.signOut();
     window.location.replace("./login.html");
+    return;
   }
+
+  await loadUsers();
+  await loadActivity();
 }
 
-document.querySelector("#logout")?.addEventListener("click", async (event) => {
-  event.preventDefault();
-  await supabase.auth.signOut();
-  window.location.replace("./login.html");
-});
-</script>
-</body>
-</html>
+async function loadUsers() {
+  usersList.innerHTML = "<tr><td colspan='4'>Loading...</td></tr>";
 
-<section id="pendingUsers">
-  <h2>Pending Member Approvals</h2>
-  <div id="usersList">Loading users...</div>
-</section>
-
-<script type="module">
-import { supabase } from "./supabase.js";
-
-async function loadPendingUsers() {
   const { data: users, error } = await supabase
     .from("profiles")
-    .select("id, full_name, email, mobile")
-    .eq("approval_status", "pending");
-
-  const list = document.querySelector("#usersList");
+    .select("id, full_name, email, role, approval_status")
+    .order("full_name");
 
   if (error) {
-    list.textContent = "Could not load users: " + error.message;
+    usersList.innerHTML =
+      "<tr><td colspan='4'>Error loading users: " +
+      escapeHTML(error.message) + "</td></tr>";
     return;
   }
 
-  if (!users || users.length === 0) {
-    list.textContent = "No pending users.";
+  const members = (users || []).filter(
+    user => user.role !== "admin"
+  );
+
+  const pending = members.filter(
+    user => user.approval_status === "pending"
+  );
+
+  const approved = members.filter(
+    user => user.approval_status === "approved"
+  );
+
+  document.getElementById("totalUsers").textContent =
+    members.length;
+
+  document.getElementById("pendingUsers").textContent =
+    pending.length;
+
+  document.getElementById("approvedUsers").textContent =
+    approved.length;
+
+  if (members.length === 0) {
+    usersList.innerHTML =
+      "<tr><td colspan='4'>No registered members found.</td></tr>";
     return;
   }
 
-  list.innerHTML = "";
+  usersList.innerHTML = "";
 
-  users.forEach((user) => {
-    const card = document.createElement("div");
-    const name = document.createElement("p");
-    const email = document.createElement("p");
-    const approve = document.createElement("button");
-    const reject = document.createElement("button");
+  members.forEach(user => {
+    const row = document.createElement("tr");
 
-    name.textContent = user.full_name || "No name";
+    const name = document.createElement("td");
+    name.textContent = user.full_name || "Member";
+
+    const email = document.createElement("td");
     email.textContent = user.email || "";
-    approve.textContent = "Approve";
-    reject.textContent = "Reject";
 
-    approve.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "approved" })
-        .eq("id", user.id);
+    const status = document.createElement("td");
+    status.textContent = user.approval_status || "Unknown";
+    status.className = "status";
 
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member approved!");
-        loadPendingUsers();
-      }
-    };
+    const action = document.createElement("td");
 
-    reject.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "rejected" })
-        .eq("id", user.id);
+    if (user.approval_status === "pending") {
+      const approveButton = document.createElement("button");
+      approveButton.textContent = "Approve";
+      approveButton.className = "approve";
+      approveButton.addEventListener("click", () =>
+        updateStatus(user.id, "approved")
+      );
 
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member rejected.");
-        loadPendingUsers();
-      }
-    };
+      const rejectButton = document.createElement("button");
+      rejectButton.textContent = "Reject";
+      rejectButton.className = "reject";
+      rejectButton.addEventListener("click", () =>
+        updateStatus(user.id, "rejected")
+      );
 
-    card.append(name, email, approve, reject);
-    list.appendChild(card);
+      action.append(approveButton, rejectButton);
+    } else {
+      action.textContent = "No action";
+    }
+
+    row.append(name, email, status, action);
+    usersList.appendChild(row);
   });
 }
 
-loadPendingUsers();
-</script>
-</body>
-</html>
+async function updateStatus(userId, newStatus) {
+  const confirmAction = confirm(
+    "Are you sure you want to " + newStatus + " this member?"
+  );
 
-<section id="pendingUsers">
-  <h2>Pending Member Approvals</h2>
-  <div id="usersList">Loading users...</div>
-</section>
+  if (!confirmAction) return;
 
-<script type="module">
-import { supabase } from "./supabase.js";
-
-async function loadPendingUsers() {
-  const { data: users, error } = await supabase
+  const { error } = await supabase
     .from("profiles")
-    .select("id, full_name, email, mobile")
-    .eq("approval_status", "pending");
-
-  const list = document.querySelector("#usersList");
+    .update({ approval_status: newStatus })
+    .eq("id", userId);
 
   if (error) {
-    list.textContent = "Could not load users: " + error.message;
+    alert("Update failed: " + error.message);
     return;
   }
 
-  if (!users || users.length === 0) {
-    list.textContent = "No pending users.";
+  alert("Member status updated.");
+  await loadUsers();
+}
+
+async function loadActivity() {
+  activityList.textContent = "Loading activity...";
+
+  const { data: logs, error } = await supabase
+    .from("user_activity")
+    .select("id, user_id, action, created_at")
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    activityList.textContent =
+      "Could not load activity: " + error.message;
     return;
   }
 
-  list.innerHTML = "";
+  if (!logs || logs.length === 0) {
+    activityList.textContent = "No activity records yet.";
+    return;
+  }
 
-  users.forEach((user) => {
-    const card = document.createElement("div");
-    const name = document.createElement("p");
-    const email = document.createElement("p");
-    const approve = document.createElement("button");
-    const reject = document.createElement("button");
+  const { data: profiles } = await supabase
+    .from("profiles")
+    .select("id, full_name, email");
 
-    name.textContent = user.full_name || "No name";
-    email.textContent = user.email || "";
-    approve.textContent = "Approve";
-    reject.textContent = "Reject";
+  const profileMap = new Map(
+    (profiles || []).map(profile => [profile.id, profile])
+  );
 
-    approve.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "approved" })
-        .eq("id", user.id);
+  activityList.innerHTML = "";
 
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member approved!");
-        loadPendingUsers();
-      }
-    };
+  logs.forEach(log => {
+    const profile = profileMap.get(log.user_id);
+    const item = document.createElement("div");
+    item.className = "activity-row";
 
-    reject.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "rejected" })
-        .eq("id", user.id);
+    const name = profile
+      ? (profile.full_name || profile.email || "Member")
+      : "Unknown member";
 
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member rejected.");
-        loadPendingUsers();
-      }
-    };
+    const date = new Date(log.created_at).toLocaleString();
 
-    card.append(name, email, approve, reject);
-    list.appendChild(card);
+    item.textContent =
+      name + " — " + log.action.toUpperCase() + " — " + date;
+
+    activityList.appendChild(item);
   });
 }
 
-loadPendingUsers();
-</script>
-</body>
-</html>
-
-<section id="pendingUsers">
-  <h2>Pending Member Approvals</h2>
-  <div id="usersList">Loading users...</div>
-</section>
-
-<script type="module">
-import { supabase } from "./supabase.js";
-
-async function loadPendingUsers() {
-  const { data: users, error } = await supabase
-    .from("profiles")
-    .select("id, full_name, email, mobile")
-    .eq("approval_status", "pending");
-
-  const list = document.querySelector("#usersList");
-
-  if (error) {
-    list.textContent = "Could not load users: " + error.message;
-    return;
-  }
-
-  if (!users || users.length === 0) {
-    list.textContent = "No pending users.";
-    return;
-  }
-
-  list.innerHTML = "";
-
-  users.forEach((user) => {
-    const card = document.createElement("div");
-    const name = document.createElement("p");
-    const email = document.createElement("p");
-    const approve = document.createElement("button");
-    const reject = document.createElement("button");
-
-    name.textContent = user.full_name || "No name";
-    email.textContent = user.email || "";
-    approve.textContent = "Approve";
-    reject.textContent = "Reject";
-
-    approve.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "approved" })
-        .eq("id", user.id);
-
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member approved!");
-        loadPendingUsers();
-      }
-    };
-
-    reject.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "rejected" })
-        .eq("id", user.id);
-
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member rejected.");
-        loadPendingUsers();
-      }
-    };
-
-    card.append(name, email, approve, reject);
-    list.appendChild(card);
-  });
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
 }
 
-loadPendingUsers();
+document.getElementById("logout").addEventListener(
+  "click",
+  async () => {
+    if (currentSession) {
+      await supabase.from("user_activity").insert({
+        user_id: currentSession.user.id,
+        action: "logout"
+      });
+    }
+
+    await supabase.auth.signOut();
+    window.location.replace("./login.html");
+  }
+);
+
+startAdmin();
 </script>
-
-<section id="pendingUsers">
-  <h2>Pending Member Approvals</h2>
-  <div id="usersList">Loading users...</div>
-</section>
-
-<script type="module">
-import { supabase } from "./supabase.js";
-
-async function loadPendingUsers() {
-  const { data: users, error } = await supabase
-    .from("profiles")
-    .select("id, full_name, email, mobile")
-    .eq("approval_status", "pending");
-
-  const list = document.querySelector("#usersList");
-
-  if (error) {
-    list.textContent = "Could not load users: " + error.message;
-    return;
-  }
-
-  if (!users || users.length === 0) {
-    list.textContent = "No pending users.";
-    return;
-  }
-
-  list.innerHTML = "";
-
-  users.forEach((user) => {
-    const card = document.createElement("div");
-    const name = document.createElement("p");
-    const email = document.createElement("p");
-    const approve = document.createElement("button");
-    const reject = document.createElement("button");
-
-    name.textContent = user.full_name || "No name";
-    email.textContent = user.email || "";
-    approve.textContent = "Approve";
-    reject.textContent = "Reject";
-
-    approve.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "approved" })
-        .eq("id", user.id);
-
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member approved!");
-        loadPendingUsers();
-      }
-    };
-
-    reject.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "rejected" })
-        .eq("id", user.id);
-
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member rejected.");
-        loadPendingUsers();
-      }
-    };
-
-    card.append(name, email, approve, reject);
-    list.appendChild(card);
-  });
-}
-
-loadPendingUsers();
-</script>
-</body>
-</html>
-
-<section id="pendingUsers">
-  <h2>Pending Member Approvals</h2>
-  <div id="usersList">Loading users...</div>
-</section>
-
-<script type="module">
-import { supabase } from "./supabase.js";
-
-async function loadPendingUsers() {
-  const { data: users, error } = await supabase
-    .from("profiles")
-    .select("id, full_name, email, mobile")
-    .eq("approval_status", "pending");
-
-  const list = document.querySelector("#usersList");
-
-  if (error) {
-    list.textContent = "Could not load users: " + error.message;
-    return;
-  }
-
-  if (!users || users.length === 0) {
-    list.textContent = "No pending users.";
-    return;
-  }
-
-  list.innerHTML = "";
-
-  users.forEach((user) => {
-    const card = document.createElement("div");
-    const name = document.createElement("p");
-    const email = document.createElement("p");
-    const approve = document.createElement("button");
-    const reject = document.createElement("button");
-
-    name.textContent = user.full_name || "No name";
-    email.textContent = user.email || "";
-    approve.textContent = "Approve";
-    reject.textContent = "Reject";
-
-    approve.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "approved" })
-        .eq("id", user.id);
-
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member approved!");
-        loadPendingUsers();
-      }
-    };
-
-    reject.onclick = async () => {
-      const { error } = await supabase
-        .from("profiles")
-        .update({ approval_status: "rejected" })
-        .eq("id", user.id);
-
-      if (error) {
-        alert(error.message);
-      } else {
-        alert("Member rejected.");
-        loadPendingUsers();
-      }
-    };
-
-    card.append(name, email, approve, reject);
-    list.appendChild(card);
-  });
-}
-
-loadPendingUsers();
-</script>
-</body>
-</html>
-
-</body>
-</html>
 
 </body>
 </html>
