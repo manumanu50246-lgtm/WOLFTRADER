@@ -6,9 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WOLFTRADER | Member Dashboard</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -26,6 +23,7 @@ button{
  color:#111;border:0;padding:11px 17px;
  border-radius:6px;font-weight:bold;cursor:pointer;
 }
+button:disabled{opacity:.6;cursor:not-allowed}
 .container{max-width:1000px;margin:30px auto}
 h2{color:#d6b45c;margin-bottom:15px}
 .card{
@@ -39,7 +37,7 @@ h2{color:#d6b45c;margin-bottom:15px}
 }
 .direction{color:#e7c56d;font-weight:bold;margin:10px 0}
 .small{color:#999;font-size:13px;margin-top:10px}
-#message{margin:15px 0;color:#e7c56d}
+#message{margin:15px 0;color:#e7c56d;overflow-wrap:anywhere}
 .disclaimer{
  color:#aaa;font-size:13px;line-height:1.6;
  border-top:1px solid #333;padding-top:15px;margin-top:25px;
@@ -87,49 +85,58 @@ h2{color:#d6b45c;margin-bottom:15px}
 
 </div>
 
-<script>
+<script type="module">
+import { supabase } from "./supabase.js";
+
 const message = document.getElementById("message");
 
 async function startDashboard(){
+ try {
+  const {data:{session},error:sessionError} =
+   await supabase.auth.getSession();
 
- const {data:{session},error:sessionError} =
-  await supabase.auth.getSession();
+  if(sessionError) throw sessionError;
 
- if(sessionError || !session){
-  window.location.href="login.html";
-  return;
+  if(!session){
+   window.location.href="login.html";
+   return;
+  }
+
+  const user=session.user;
+
+  const {data:profile,error:profileError}=await supabase
+   .from("profiles")
+   .select("*")
+   .eq("id",user.id)
+   .single();
+
+  if(profileError) throw profileError;
+
+  if(!profile ||
+     profile.role !== "member" ||
+     profile.approval_status !== "approved"){
+   await supabase.auth.signOut();
+   window.location.href="login.html";
+   return;
+  }
+
+  document.getElementById("memberName").textContent =
+   profile.full_name || user.email;
+
+  await loadUpdates(user.id);
+  await loadMyHistory(user.id);
+
+ } catch(error) {
+  message.textContent="Dashboard error: "+error.message;
  }
-
- const user=session.user;
-
- const {data:profile,error:profileError} = await supabase
-  .from("profiles")
-  .select("*")
-  .eq("id",user.id)
-  .single();
-
- if(profileError || !profile ||
-    profile.role !== "member" ||
-    profile.approval_status !== "approved"){
-  await supabase.auth.signOut();
-  window.location.href="login.html";
-  return;
- }
-
- document.getElementById("memberName").textContent =
-  profile.full_name || user.email;
-
- await loadUpdates(user.id);
- await loadMyHistory(user.id);
 }
 
 async function loadUpdates(userId){
-
  const area=document.getElementById("updates");
 
  const {data,error}=await supabase
   .from("signals")
-  .select("*")
+  .select("id,market,direction,update_details,created_at")
   .order("created_at",{ascending:false});
 
  if(error){
@@ -145,7 +152,6 @@ async function loadUpdates(userId){
  area.innerHTML="";
 
  data.forEach(signal=>{
-
   const card=document.createElement("div");
   card.className="update";
 
@@ -154,11 +160,11 @@ async function loadUpdates(userId){
 
   const direction=document.createElement("p");
   direction.className="direction";
-  direction.textContent="Direction: "+(signal.direction || "Not specified");
+  direction.textContent="Type: "+(signal.direction || "Not specified");
 
   const details=document.createElement("p");
   details.className="muted";
-  details.textContent=signal.update || "";
+  details.textContent=signal.update_details || "";
 
   const date=document.createElement("p");
   date.className="small";
@@ -178,7 +184,6 @@ async function loadUpdates(userId){
 }
 
 async function recordSelection(userId,signal,button){
-
  button.disabled=true;
  button.textContent="Saving...";
 
@@ -193,7 +198,7 @@ async function recordSelection(userId,signal,button){
   });
 
  if(error){
-  message.textContent="Could not save selection: "+error.message;
+  message.textContent="Could not save interest: "+error.message;
   button.disabled=false;
   button.textContent="Record Interest";
   return;
@@ -205,7 +210,6 @@ async function recordSelection(userId,signal,button){
 }
 
 async function loadMyHistory(userId){
-
  const area=document.getElementById("myHistory");
 
  const {data,error}=await supabase
@@ -243,19 +247,27 @@ async function loadMyHistory(userId){
 }
 
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ const button=document.getElementById("logoutBtn");
+ button.disabled=true;
 
- const {data:{user}}=await supabase.auth.getUser();
+ try {
+  const {data:{user}}=await supabase.auth.getUser();
 
- if(user){
-  const {error}=await supabase
-   .from("user_activity")
-   .insert({user_id:user.id,action:"logout"});
+  if(user){
+   const {error}=await supabase
+    .from("user_activity")
+    .insert({user_id:user.id,action:"logout"});
 
-  if(error) console.error("Logout history:",error.message);
+   if(error) console.error("Logout history:",error.message);
+  }
+
+  await supabase.auth.signOut();
+  window.location.href="login.html";
+
+ } catch(error) {
+  message.textContent="Logout error: "+error.message;
+  button.disabled=false;
  }
-
- await supabase.auth.signOut();
- window.location.href="login.html";
 });
 
 startDashboard();
