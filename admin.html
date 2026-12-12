@@ -220,6 +220,36 @@ th {
                 <option value="">Select signal</option>
                 <option>BUY</option>
                 <option>SELL</option>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const signalForm = document.querySelector("#signalForm");
+
+if (signalForm) {
+  signalForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const direction = document.querySelector("#direction").value;
+    const message = document.querySelector("#message").value;
+
+    const { error } = await supabase
+      .from("signals")
+      .insert({
+        direction: direction,
+        message: message
+      });
+
+    if (error) {
+      alert(error.message);
+    } else {
+      alert("Signal published successfully!");
+      signalForm.reset();
+    }
+  });
+}
+</script>
+
             </select>
 
             <label>Market</label>
@@ -249,6 +279,427 @@ th {
     </section>
 
 </main>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const { data: { session } } = await supabase.auth.getSession();
+
+if (!session) {
+  window.location.replace("./login.html");
+} else {
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("role, approval_status")
+    .eq("id", session.user.id)
+    .single();
+
+  if (error || !profile || profile.role !== "admin" || profile.approval_status !== "approved") {
+    alert("Admin access only.");
+    await supabase.auth.signOut();
+    window.location.replace("./login.html");
+  }
+}
+
+document.querySelector("#logout")?.addEventListener("click", async (event) => {
+  event.preventDefault();
+  await supabase.auth.signOut();
+  window.location.replace("./login.html");
+});
+</script>
+</body>
+</html>
+
+<section id="pendingUsers">
+  <h2>Pending Member Approvals</h2>
+  <div id="usersList">Loading users...</div>
+</section>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+async function loadPendingUsers() {
+  const { data: users, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, email, mobile")
+    .eq("approval_status", "pending");
+
+  const list = document.querySelector("#usersList");
+
+  if (error) {
+    list.textContent = "Could not load users: " + error.message;
+    return;
+  }
+
+  if (!users || users.length === 0) {
+    list.textContent = "No pending users.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  users.forEach((user) => {
+    const card = document.createElement("div");
+    const name = document.createElement("p");
+    const email = document.createElement("p");
+    const approve = document.createElement("button");
+    const reject = document.createElement("button");
+
+    name.textContent = user.full_name || "No name";
+    email.textContent = user.email || "";
+    approve.textContent = "Approve";
+    reject.textContent = "Reject";
+
+    approve.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "approved" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member approved!");
+        loadPendingUsers();
+      }
+    };
+
+    reject.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "rejected" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member rejected.");
+        loadPendingUsers();
+      }
+    };
+
+    card.append(name, email, approve, reject);
+    list.appendChild(card);
+  });
+}
+
+loadPendingUsers();
+</script>
+</body>
+</html>
+
+<section id="pendingUsers">
+  <h2>Pending Member Approvals</h2>
+  <div id="usersList">Loading users...</div>
+</section>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+async function loadPendingUsers() {
+  const { data: users, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, email, mobile")
+    .eq("approval_status", "pending");
+
+  const list = document.querySelector("#usersList");
+
+  if (error) {
+    list.textContent = "Could not load users: " + error.message;
+    return;
+  }
+
+  if (!users || users.length === 0) {
+    list.textContent = "No pending users.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  users.forEach((user) => {
+    const card = document.createElement("div");
+    const name = document.createElement("p");
+    const email = document.createElement("p");
+    const approve = document.createElement("button");
+    const reject = document.createElement("button");
+
+    name.textContent = user.full_name || "No name";
+    email.textContent = user.email || "";
+    approve.textContent = "Approve";
+    reject.textContent = "Reject";
+
+    approve.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "approved" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member approved!");
+        loadPendingUsers();
+      }
+    };
+
+    reject.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "rejected" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member rejected.");
+        loadPendingUsers();
+      }
+    };
+
+    card.append(name, email, approve, reject);
+    list.appendChild(card);
+  });
+}
+
+loadPendingUsers();
+</script>
+</body>
+</html>
+
+<section id="pendingUsers">
+  <h2>Pending Member Approvals</h2>
+  <div id="usersList">Loading users...</div>
+</section>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+async function loadPendingUsers() {
+  const { data: users, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, email, mobile")
+    .eq("approval_status", "pending");
+
+  const list = document.querySelector("#usersList");
+
+  if (error) {
+    list.textContent = "Could not load users: " + error.message;
+    return;
+  }
+
+  if (!users || users.length === 0) {
+    list.textContent = "No pending users.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  users.forEach((user) => {
+    const card = document.createElement("div");
+    const name = document.createElement("p");
+    const email = document.createElement("p");
+    const approve = document.createElement("button");
+    const reject = document.createElement("button");
+
+    name.textContent = user.full_name || "No name";
+    email.textContent = user.email || "";
+    approve.textContent = "Approve";
+    reject.textContent = "Reject";
+
+    approve.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "approved" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member approved!");
+        loadPendingUsers();
+      }
+    };
+
+    reject.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "rejected" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member rejected.");
+        loadPendingUsers();
+      }
+    };
+
+    card.append(name, email, approve, reject);
+    list.appendChild(card);
+  });
+}
+
+loadPendingUsers();
+</script>
+
+<section id="pendingUsers">
+  <h2>Pending Member Approvals</h2>
+  <div id="usersList">Loading users...</div>
+</section>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+async function loadPendingUsers() {
+  const { data: users, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, email, mobile")
+    .eq("approval_status", "pending");
+
+  const list = document.querySelector("#usersList");
+
+  if (error) {
+    list.textContent = "Could not load users: " + error.message;
+    return;
+  }
+
+  if (!users || users.length === 0) {
+    list.textContent = "No pending users.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  users.forEach((user) => {
+    const card = document.createElement("div");
+    const name = document.createElement("p");
+    const email = document.createElement("p");
+    const approve = document.createElement("button");
+    const reject = document.createElement("button");
+
+    name.textContent = user.full_name || "No name";
+    email.textContent = user.email || "";
+    approve.textContent = "Approve";
+    reject.textContent = "Reject";
+
+    approve.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "approved" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member approved!");
+        loadPendingUsers();
+      }
+    };
+
+    reject.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "rejected" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member rejected.");
+        loadPendingUsers();
+      }
+    };
+
+    card.append(name, email, approve, reject);
+    list.appendChild(card);
+  });
+}
+
+loadPendingUsers();
+</script>
+</body>
+</html>
+
+<section id="pendingUsers">
+  <h2>Pending Member Approvals</h2>
+  <div id="usersList">Loading users...</div>
+</section>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+async function loadPendingUsers() {
+  const { data: users, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, email, mobile")
+    .eq("approval_status", "pending");
+
+  const list = document.querySelector("#usersList");
+
+  if (error) {
+    list.textContent = "Could not load users: " + error.message;
+    return;
+  }
+
+  if (!users || users.length === 0) {
+    list.textContent = "No pending users.";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  users.forEach((user) => {
+    const card = document.createElement("div");
+    const name = document.createElement("p");
+    const email = document.createElement("p");
+    const approve = document.createElement("button");
+    const reject = document.createElement("button");
+
+    name.textContent = user.full_name || "No name";
+    email.textContent = user.email || "";
+    approve.textContent = "Approve";
+    reject.textContent = "Reject";
+
+    approve.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "approved" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member approved!");
+        loadPendingUsers();
+      }
+    };
+
+    reject.onclick = async () => {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ approval_status: "rejected" })
+        .eq("id", user.id);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        alert("Member rejected.");
+        loadPendingUsers();
+      }
+    };
+
+    card.append(name, email, approve, reject);
+    list.appendChild(card);
+  });
+}
+
+loadPendingUsers();
+</script>
+</body>
+</html>
+
+</body>
+</html>
 
 </body>
 </html>
