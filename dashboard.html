@@ -6,93 +6,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WOLFTRADER | Member Dashboard</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080808;color:white;font-family:Arial,sans-serif;
+ padding:25px;
 }
-
-body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ border-bottom:1px solid #b99545;padding-bottom:20px;
 }
-
-header {
-    padding: 22px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #70572b;
+h1{color:#d6b45c;letter-spacing:2px}
+button{
+ background:linear-gradient(135deg,#f1d47a,#a77b25);
+ color:#111;border:0;padding:11px 17px;
+ border-radius:6px;font-weight:bold;cursor:pointer;
 }
-
-.logo {
-    color: #e8cb7c;
-    font-size: 24px;
-    font-family: Georgia, serif;
-    letter-spacing: 2px;
+.container{max-width:1000px;margin:30px auto}
+h2{color:#d6b45c;margin-bottom:15px}
+.card{
+ background:#151515;border:1px solid #393020;
+ border-radius:10px;padding:20px;margin-bottom:16px;
 }
-
-.logout {
-    background: transparent;
-    border: 1px solid #d6b45c;
-    color: #e8cb7c;
-    padding: 10px 20px;
-    cursor: pointer;
-    text-decoration: none;
+.muted{color:#aaa;line-height:1.6}
+.update{
+ background:#101010;border:1px solid #4b3b20;
+ border-radius:8px;padding:18px;margin:15px 0;
 }
-
-.container {
-    padding: 45px 7%;
-}
-
-h1, h2 {
-    color: #e8cb7c;
-    margin-bottom: 15px;
-}
-
-.subtitle {
-    color: #999;
-    margin-bottom: 35px;
-}
-
-.card {
-    background: #151515;
-    border: 1px solid #70572b;
-    border-radius: 8px;
-    padding: 28px;
-    margin-bottom: 25px;
-}
-
-.card p {
-    color: #aaa;
-    line-height: 1.8;
-}
-
-.status {
-    color: #d6b45c !important;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #777;
-    border-top: 1px solid #332919;
-    font-size: 12px;
-}
-
-@media(max-width: 600px) {
-    header {
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-
-    .container {
-        padding: 30px 5%;
-    }
+.direction{color:#e7c56d;font-weight:bold;margin:10px 0}
+.small{color:#999;font-size:13px;margin-top:10px}
+#message{margin:15px 0;color:#e7c56d}
+.disclaimer{
+ color:#aaa;font-size:13px;line-height:1.6;
+ border-top:1px solid #333;padding-top:15px;margin-top:25px;
 }
 </style>
 </head>
@@ -100,113 +50,215 @@ footer {
 <body>
 
 <header>
-    <div class="logo">◇ WOLFTRADER</div>
-    <a class="logout" href="#" id="logout">LOGOUT</a>
+ <div>
+  <h1>WOLFTRADER</h1>
+  <p class="muted">Member Dashboard</p>
+ </div>
+ <button id="logoutBtn">LOGOUT</button>
 </header>
 
-<main class="container">
+<div class="container">
 
-    <h1>Member Dashboard</h1>
-    <p class="subtitle">
-        Welcome to WOLFTRADER, <span id="memberName">Member</span>.
-    </p>
+ <div class="card">
+  <h2>Welcome</h2>
+  <p id="memberName">Loading...</p>
+  <p class="muted">Account Status: Approved Member</p>
+ </div>
 
-    <section class="card">
-        <h2>Account Status</h2>
-        <p class="status">APPROVED MEMBER</p>
-        <p>Your account is active and approved.</p>
-    </section>
+ <div class="card">
+  <h2>Educational Market Updates</h2>
+  <p class="muted">Published educational updates are displayed below.</p>
+  <div id="updates">Loading updates...</div>
+ </div>
 
-    <section class="card">
-        <h2>Market Education</h2>
-        <p>
-            Educational market updates will be displayed here.
-            Please understand market risks before making any
-            financial decisions.
-        </p>
-    </section>
+ <div class="card">
+  <h2>My Selection History</h2>
+  <div id="myHistory">Loading history...</div>
+ </div>
 
-    <section class="card">
-        <h2>Notifications</h2>
-        <p id="notification">
-            No new notifications.
-        </p>
-    </section>
+ <p id="message"></p>
 
-</main>
+ <p class="disclaimer">
+  Disclaimer: These updates are for educational and informational
+  purposes only. They are not investment advice or trade recommendations.
+  Selecting an update only records your interest on this website.
+  It does not place or execute any trade.
+ </p>
 
-<footer>
-    WOLFTRADER | Indian Market | Nifty 50
-    <p>Not SEBI registered. Educational purposes only.
-    Trading involves market risk.</p>
-</footer>
+</div>
 
-<script type="module">
-import { supabase } from "./supabase.js";
+<script>
+const message = document.getElementById("message");
 
-// Check login session
-const { data: { session }, error: sessionError } =
-    await supabase.auth.getSession();
+async function startDashboard(){
 
-if (sessionError || !session) {
-    window.location.replace("./login.html");
-} else {
+ const {data:{session},error:sessionError} =
+  await supabase.auth.getSession();
 
-    // Check member approval
-    const { data: profile, error } = await supabase
-        .from("profiles")
-        .select("role, approval_status, full_name")
-        .eq("id", session.user.id)
-        .single();
+ if(sessionError || !session){
+  window.location.href="login.html";
+  return;
+ }
 
-    if (
-        error ||
-        !profile ||
-        profile.approval_status !== "approved" ||
-        profile.role !== "member"
-    ) {
-        alert("Your account is not approved.");
-        await supabase.auth.signOut();
-        window.location.replace("./login.html");
+ const user=session.user;
 
-    } else {
+ const {data:profile,error:profileError} = await supabase
+  .from("profiles")
+  .select("*")
+  .eq("id",user.id)
+  .single();
 
-        // Display member name
-        document.querySelector("#memberName").textContent =
-            profile.full_name || "Member";
-    }
+ if(profileError || !profile ||
+    profile.role !== "member" ||
+    profile.approval_status !== "approved"){
+  await supabase.auth.signOut();
+  window.location.href="login.html";
+  return;
+ }
+
+ document.getElementById("memberName").textContent =
+  profile.full_name || user.email;
+
+ await loadUpdates(user.id);
+ await loadMyHistory(user.id);
 }
 
-// Logout and save activity
-document.querySelector("#logout").addEventListener(
-    "click",
-    async (event) => {
+async function loadUpdates(userId){
 
-        event.preventDefault();
+ const area=document.getElementById("updates");
 
-        if (!session) {
-            window.location.replace("./login.html");
-            return;
-        }
+ const {data,error}=await supabase
+  .from("signals")
+  .select("*")
+  .order("created_at",{ascending:false});
 
-        const { error: activityError } = await supabase
-            .from("user_activity")
-            .insert({
-                user_id: session.user.id,
-                action: "logout"
-            });
+ if(error){
+  area.textContent="Could not load updates: "+error.message;
+  return;
+ }
 
-        if (activityError) {
-            alert("Logout history could not be saved: " +
-                activityError.message);
-            return;
-        }
+ if(!data || data.length===0){
+  area.textContent="No educational updates published yet.";
+  return;
+ }
 
-        await supabase.auth.signOut();
+ area.innerHTML="";
 
-        window.location.replace("./login.html");
-    }
-);
+ data.forEach(signal=>{
+
+  const card=document.createElement("div");
+  card.className="update";
+
+  const market=document.createElement("h3");
+  market.textContent=signal.market || "Market update";
+
+  const direction=document.createElement("p");
+  direction.className="direction";
+  direction.textContent="Direction: "+(signal.direction || "Not specified");
+
+  const details=document.createElement("p");
+  details.className="muted";
+  details.textContent=signal.update || "";
+
+  const date=document.createElement("p");
+  date.className="small";
+  date.textContent=signal.created_at
+   ? new Date(signal.created_at).toLocaleString()
+   : "";
+
+  const selectButton=document.createElement("button");
+  selectButton.textContent="Record Interest";
+  selectButton.addEventListener("click",()=>{
+   recordSelection(userId,signal,selectButton);
+  });
+
+  card.append(market,direction,details,date,selectButton);
+  area.appendChild(card);
+ });
+}
+
+async function recordSelection(userId,signal,button){
+
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ const {error}=await supabase
+  .from("member_signal_activity")
+  .insert({
+   user_id:userId,
+   signal_id:String(signal.id),
+   market:signal.market,
+   direction:signal.direction,
+   action:"selected"
+  });
+
+ if(error){
+  message.textContent="Could not save selection: "+error.message;
+  button.disabled=false;
+  button.textContent="Record Interest";
+  return;
+ }
+
+ message.textContent="Your interest has been recorded.";
+ button.textContent="Recorded";
+ await loadMyHistory(userId);
+}
+
+async function loadMyHistory(userId){
+
+ const area=document.getElementById("myHistory");
+
+ const {data,error}=await supabase
+  .from("member_signal_activity")
+  .select("*")
+  .eq("user_id",userId)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  area.textContent="Could not load history: "+error.message;
+  return;
+ }
+
+ if(!data || data.length===0){
+  area.textContent="No selections recorded yet.";
+  return;
+ }
+
+ area.innerHTML="";
+
+ data.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="update";
+
+  const title=document.createElement("strong");
+  title.textContent=item.market+" — "+item.direction;
+
+  const date=document.createElement("p");
+  date.className="small";
+  date.textContent=new Date(item.created_at).toLocaleString();
+
+  row.append(title,date);
+  area.appendChild(row);
+ });
+}
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+
+ const {data:{user}}=await supabase.auth.getUser();
+
+ if(user){
+  const {error}=await supabase
+   .from("user_activity")
+   .insert({user_id:user.id,action:"logout"});
+
+  if(error) console.error("Logout history:",error.message);
+ }
+
+ await supabase.auth.signOut();
+ window.location.href="login.html";
+});
+
+startDashboard();
 </script>
 
 </body>

@@ -169,6 +169,16 @@ form.addEventListener("submit", async (event) => {
    alert("Your account is waiting for approval.");
    await supabase.auth.signOut();
    return;
+   const { error: activityError } = await supabase
+  .from("user_activity")
+  .insert({
+    user_id: data.user.id,
+    action: "login"
+  });
+
+if (activityError) {
+  console.error("Login history error:", activityError.message);
+}
   }
 
   if (profile.role === "admin") {
