@@ -23,7 +23,7 @@ button{cursor:pointer;padding:10px 16px;border:0;border-radius:4px;font-weight:b
 .gold{background:#d6b45c;color:#080808}
 .logout{background:transparent;border:1px solid #d6b45c;color:#e8cb7c}
 .approve{background:#176b3a;color:white;margin-right:5px}
-.reject{background:#9b2525;color:white}
+.reject,.delete{background:#9b2525;color:white}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:600px}
 th,td{padding:13px;text-align:left;border-bottom:1px solid #333}
@@ -31,6 +31,7 @@ th{color:#e8cb7c}
 .message{color:#ccc;padding-top:12px;line-height:1.6}
 .activity-row{border-bottom:1px solid #333;padding:13px 0;color:#ccc;line-height:1.7}
 footer{text-align:center;padding:25px;color:#888;border-top:1px solid #332919;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:700px){
 .stats{grid-template-columns:1fr}
 header{gap:15px;flex-wrap:wrap}
@@ -72,10 +73,7 @@ header{gap:15px;flex-wrap:wrap}
 <table>
 <thead>
 <tr>
-<th>Name</th>
-<th>Email</th>
-<th>Status</th>
-<th>Action</th>
+<th>Name</th><th>Email</th><th>Status</th><th>Action</th>
 </tr>
 </thead>
 <tbody id="usersList">
@@ -89,7 +87,6 @@ header{gap:15px;flex-wrap:wrap}
 <h2>Publish Educational Market Update</h2>
 
 <form id="publishForm">
-
 <label>Market</label>
 <input id="market" type="text" placeholder="Example: NIFTY 50" required>
 
@@ -101,10 +98,9 @@ header{gap:15px;flex-wrap:wrap}
 </select>
 
 <label>Update Details</label>
-<textarea id="updateText" placeholder="Enter educational market information" required></textarea>
+<textarea id="updateText" placeholder="Enter educational information" required></textarea>
 
 <button class="gold" id="publishButton" type="submit">PUBLISH UPDATE</button>
-
 </form>
 
 <p class="message" id="publishMessage"></p>
@@ -120,10 +116,11 @@ header{gap:15px;flex-wrap:wrap}
 <th>Type</th>
 <th>Details</th>
 <th>Date & Time</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody id="publishedHistory">
-<tr><td colspan="4">Loading history...</td></tr>
+<tr><td colspan="5">Loading history...</td></tr>
 </tbody>
 </table>
 </div>
@@ -135,10 +132,7 @@ header{gap:15px;flex-wrap:wrap}
 <table>
 <thead>
 <tr>
-<th>Member</th>
-<th>Market</th>
-<th>Selection</th>
-<th>Date & Time</th>
+<th>Member</th><th>Market</th><th>Selection</th><th>Date & Time</th>
 </tr>
 </thead>
 <tbody id="memberHistory">
@@ -157,7 +151,7 @@ header{gap:15px;flex-wrap:wrap}
 
 <footer>
 WOLFTRADER
-<p>Educational purposes only. Not SEBI registered. No investment recommendations.</p>
+<p>Educational purposes only. Not investment advice.</p>
 </footer>
 
 <script type="module">
@@ -177,7 +171,7 @@ function dateText(value){
   return value ? new Date(value).toLocaleString() : "—";
 }
 
-function showRowMessage(body,message,colspan=4){
+function showRowMessage(body,message,colspan){
   body.replaceChildren();
   const row=document.createElement("tr");
   const cell=document.createElement("td");
@@ -207,7 +201,6 @@ async function startAdmin(){
   if(adminError || !admin ||
      admin.role!=="admin" ||
      admin.approval_status!=="approved"){
-
     alert("Admin access only.");
     await supabase.auth.signOut();
     window.location.replace("./login.html");
@@ -232,7 +225,7 @@ async function loadUsers(){
     .order("full_name");
 
   if(error){
-    showRowMessage(body,"Could not load users: "+error.message);
+    showRowMessage(body,"Could not load users: "+error.message,4);
     return;
   }
 
@@ -247,14 +240,13 @@ async function loadUsers(){
   body.replaceChildren();
 
   if(!members.length){
-    showRowMessage(body,"No members found.");
+    showRowMessage(body,"No members found.",4);
     return;
   }
 
   members.forEach(user=>{
 
     const row=document.createElement("tr");
-
     addCell(row,user.full_name || "Member");
     addCell(row,user.email);
     addCell(row,user.approval_status);
@@ -274,7 +266,6 @@ async function loadUsers(){
       reject.onclick=()=>updateStatus(user.id,"rejected");
 
       action.append(approve,reject);
-
     }else{
       action.textContent="No action";
     }
@@ -323,8 +314,8 @@ $("publishForm").addEventListener("submit",async event=>{
   const {error}=await supabase
     .from("signals")
     .insert({
-      market:market,
-      direction:direction,
+      market,
+      direction,
       update_details:updateDetails
     });
 
@@ -332,17 +323,42 @@ $("publishForm").addEventListener("submit",async event=>{
   button.textContent="PUBLISH UPDATE";
 
   if(error){
-    $("publishMessage").textContent=
-      "Publish failed: "+error.message;
+    $("publishMessage").textContent="Publish failed: "+error.message;
     return;
   }
 
   $("publishMessage").textContent="Educational update published successfully.";
-
   $("publishForm").reset();
 
   await loadPublishedHistory();
 });
+
+async function deleteUpdate(id,button){
+
+  const confirmed=confirm(
+    "Are you sure you want to permanently delete this update?"
+  );
+
+  if(!confirmed) return;
+
+  button.disabled=true;
+  button.textContent="DELETING...";
+
+  const {error}=await supabase
+    .from("signals")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    alert("Delete failed: "+error.message);
+    button.disabled=false;
+    button.textContent="DELETE";
+    return;
+  }
+
+  alert("Update deleted successfully.");
+  await loadPublishedHistory();
+}
 
 async function loadPublishedHistory(){
 
@@ -350,19 +366,19 @@ async function loadPublishedHistory(){
 
   const {data,error}=await supabase
     .from("signals")
-    .select("market,direction,update_details,created_at")
+    .select("id,market,direction,update_details,created_at")
     .order("created_at",{ascending:false})
     .limit(100);
 
   if(error){
-    showRowMessage(body,"Could not load: "+error.message);
+    showRowMessage(body,"Could not load: "+error.message,5);
     return;
   }
 
   body.replaceChildren();
 
   if(!data || data.length===0){
-    showRowMessage(body,"No published updates yet.");
+    showRowMessage(body,"No published updates yet.",5);
     return;
   }
 
@@ -375,6 +391,15 @@ async function loadPublishedHistory(){
     addCell(row,item.update_details);
     addCell(row,dateText(item.created_at));
 
+    const action=document.createElement("td");
+    const deleteButton=document.createElement("button");
+
+    deleteButton.textContent="DELETE";
+    deleteButton.className="delete";
+    deleteButton.onclick=()=>deleteUpdate(item.id,deleteButton);
+
+    action.appendChild(deleteButton);
+    row.appendChild(action);
     body.appendChild(row);
   });
 }
@@ -390,14 +415,14 @@ async function loadMemberHistory(){
     .limit(100);
 
   if(error){
-    showRowMessage(body,"Could not load: "+error.message);
+    showRowMessage(body,"Could not load: "+error.message,4);
     return;
   }
 
   body.replaceChildren();
 
   if(!logs || logs.length===0){
-    showRowMessage(body,"No member selections recorded yet.");
+    showRowMessage(body,"No member selections recorded yet.",4);
     return;
   }
 
@@ -406,7 +431,7 @@ async function loadMemberHistory(){
     .select("id,full_name,email");
 
   if(profileError){
-    showRowMessage(body,"Could not load member names: "+profileError.message);
+    showRowMessage(body,"Could not load member names: "+profileError.message,4);
     return;
   }
 
@@ -469,7 +494,6 @@ async function loadActivity(){
     const item=document.createElement("div");
 
     item.className="activity-row";
-
     item.textContent=
       (profile?.full_name || profile?.email || "Member")+
       " — "+String(log.action).toUpperCase()+
@@ -481,8 +505,7 @@ async function loadActivity(){
 
 $("logout").addEventListener("click",async()=>{
 
-  const button=$("logout");
-  button.disabled=true;
+  $("logout").disabled=true;
 
   if(session){
     const {error:activityError}=await supabase
