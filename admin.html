@@ -62,11 +62,11 @@ footer{text-align:center;padding:25px;color:#777;border-top:1px solid #332919;fo
 </section>
 
 <section class="card">
-<h2>Publish NIFTY 50 Educational Update</h2>
+<h2>Publish NIFTY 50 Educational update_details</h2>
 <form id="publishForm">
 <label>Market</label>
 <input id="market" type="text" placeholder="Example: NIFTY 50" required>
-<label>Update Type</label>
+<label>update_details Type</label>
 <select id="direction" required>
 <option value="">Select update type</option>
 <option value="BUY">BUY</option>
@@ -219,7 +219,7 @@ async function updateStatus(userId,status) {
 
  const {error} = await supabase
   .from("profiles")
-  .update({approval_status:status})
+  .update_details({approval_status:status})
   .eq("id",userId);
 
  if(error) {
@@ -280,7 +280,7 @@ async function loadPublishedHistory() {
   const row = document.createElement("tr");
   addCell(row,item.market);
   addCell(row,item.direction);
-  addCell(row,item.update);
+  addCell(row,item.update_details);
   addCell(row,dateText(item.created_at));
   body.appendChild(row);
  });
