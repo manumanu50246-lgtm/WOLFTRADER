@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,6 +90,11 @@ button {
     cursor: pointer;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .links {
     text-align: center;
     color: #999;
@@ -112,23 +118,29 @@ a {
 
     <h2>Create Account</h2>
 
-<form id="signupForm"></form>
+    <form id="signupForm">
 
         <label>Full Name</label>
-        <input type="text" placeholder="Enter your full name" required>
+        <input type="text" name="full_name"
+        placeholder="Enter your full name" required>
 
         <label>Email Address</label>
-        <input type="email" placeholder="Enter your email" required>
+        <input type="email" name="email"
+        placeholder="Enter your email" required>
 
         <label>Mobile Number</label>
-        <input type="tel" placeholder="Enter mobile number"
+        <input type="tel" name="mobile"
+        placeholder="Enter mobile number"
         pattern="[0-9]{10}" maxlength="10" required>
 
         <label>Password</label>
-        <input type="password" placeholder="Create a password"
+        <input type="password" name="password"
+        placeholder="Create a password"
         minlength="8" required>
 
-        <button type="submit">CREATE ACCOUNT</button>
+        <button type="submit" id="registerButton">
+            CREATE ACCOUNT
+        </button>
 
     </form>
 
@@ -147,34 +159,50 @@ a {
 import { supabase } from "./supabase.js";
 
 const form = document.querySelector("#signupForm");
+const button = document.querySelector("#registerButton");
 
 form.addEventListener("submit", async (event) => {
-  event.preventDefault();
 
-  const fullName = document.querySelector('[name="full_name"]').value;
-  const email = document.querySelector('[name="email"]').value;
-  const mobile = document.querySelector('[name="mobile"]').value;
-  const password = document.querySelector('[name="password"]').value;
+    event.preventDefault();
 
-  const { error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        mobile: mobile
-      }
+    button.disabled = true;
+    button.textContent = "CREATING ACCOUNT...";
+
+    const fullName = form.elements["full_name"].value.trim();
+    const email = form.elements["email"].value.trim();
+    const mobile = form.elements["mobile"].value.trim();
+    const password = form.elements["password"].value;
+
+    try {
+        const { error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                data: {
+                    full_name: fullName,
+                    mobile: mobile
+                }
+            }
+        });
+
+        if (error) {
+            alert(error.message);
+        } else {
+            alert("Registration submitted! Check your email if confirmation is required. Your account will be available after Manoj approves it.");
+            form.reset();
+        }
+
+    } catch (error) {
+        alert("Something went wrong. Please try again.");
+        console.error(error);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "CREATE ACCOUNT";
     }
-  });
 
-  if (error) {
-    alert(error.message);
-  } else {
-    alert("Registration successful! Wait for Manoj's approval.");
-  }
 });
 </script>
-
 
 </body>
 </html>
