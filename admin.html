@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOLFTRADER | Admin Panel</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #70572b;
+}
+
+.logo {
+    color: #e8cb7c;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.container {
+    padding: 40px 6%;
+}
+
+h1, h2 {
+    color: #e8cb7c;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #70572b;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.number {
+    color: #e8cb7c;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 18px;
+    background: #080808;
+    color: white;
+    border: 1px solid #70572b;
+    border-radius: 5px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+label {
+    color: #ccc;
+    font-size: 13px;
+}
+
+button {
+    padding: 11px 18px;
+    background: linear-gradient(120deg, #f4df9a, #b58a32);
+    color: #080808;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 4px;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #d6b45c;
+    color: #e8cb7c;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #332919;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: #e8cb7c;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.note {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+@media(max-width: 700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        padding: 25px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">◇ WOLFTRADER</div>
+    <span style="color:#e8cb7c;">ADMIN PANEL</span>
+</header>
+
+<main class="container">
+
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Welcome, Manoj. Manage your platform here.</p>
+
+    <div class="stats">
+        <div class="card">
+            <h3>Total Users</h3>
+            <div class="number">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Pending Approvals</h3>
+            <div class="number">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Active Users</h3>
+            <div class="number">0</div>
+        </div>
+    </div>
+
+    <section class="card">
+        <h2>User Management</h2>
+
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>Sample User</td>
+                    <td>sample@email.com</td>
+                    <td>Pending</td>
+                    <td>
+                        <button onclick="alert('Backend approval will be connected next.')">Approve</button>
+                        <button class="secondary" onclick="alert('Backend rejection will be connected next.')">Reject</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p class="note">Sample preview only. Real registered users will appear after backend connection.</p>
+    </section>
+
+    <section class="card">
+        <h2>Publish Nifty Update</h2>
+
+        <form onsubmit="event.preventDefault(); alert('Signal publishing backend will be connected next.');">
+            <label>Signal Type</label>
+            <select required>
+                <option value="">Select signal</option>
+                <option>BUY</option>
+                <option>SELL</option>
+            </select>
+
+            <label>Market</label>
+            <input value="NIFTY 50" readonly>
+
+            <label>Market Update</label>
+            <textarea placeholder="Enter educational market update..." required></textarea>
+
+            <button type="submit">PUBLISH UPDATE</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>User Activity</h2>
+        <p class="note">
+            Login time, logout time, active sessions and account
+            status will appear here after backend integration.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Account Management</h2>
+        <p class="note">
+            Admin can deactivate or remove accounts and revoke
+            their active sessions after backend integration.
+        </p>
+    </section>
+
+</main>
+
+</body>
+</html>

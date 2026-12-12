@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOLFTRADER | Member Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #57431f;
+}
+
+.logo {
+    color: #e8cb7c;
+    font-size: 24px;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+}
+
+.logout {
+    background: transparent;
+    border: 1px solid #d6b45c;
+    color: #e8cb7c;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.container {
+    padding: 45px 7%;
+}
+
+h1 {
+    color: #e8cb7c;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #70572b;
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.card h2 {
+    color: #e8cb7c;
+    margin-bottom: 15px;
+}
+
+.status {
+    color: #d6b45c;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.locked {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    border-top: 1px solid #332919;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        padding: 30px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">◇ WOLFTRADER</div>
+    <a class="logout" href="login.html">LOGOUT</a>
+</header>
+
+<main class="container">
+
+    <h1>Member Dashboard</h1>
+    <p class="subtitle">Welcome to WOLFTRADER Nifty Market Updates.</p>
+
+    <div class="card">
+        <h2>Account Status</h2>
+        <p class="status">MEMBER DASHBOARD PREVIEW</p>
+        <p class="locked">
+            Your approved account will provide access to
+            published Nifty market updates.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Market Signals</h2>
+        <p class="locked">
+            No live signals are displayed in this preview.
+            Published updates will appear here after secure
+            member access is connected.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Notifications</h2>
+        <p class="locked">
+            New signal notifications will appear here.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    WOLFTRADER | Indian Market | Nifty 50
+    <p>Trading involves market risk.</p>
+</footer>
+
+</body>
+</html>

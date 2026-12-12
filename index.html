@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOLFTRADER | Premium Market Insights</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: #f5f1e8;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --gold: #d6b45c;
+    --light-gold: #f4df9a;
+    --dark: #080808;
+    --card: #121212;
+}
+
+header {
+    min-height: 85px;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #332919;
+    background: rgba(8,8,8,0.95);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    color: var(--light-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: bold;
+    transform: rotate(45deg);
+}
+
+.logo span {
+    transform: rotate(-45deg);
+}
+
+.brand-name {
+    color: var(--light-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.nav-btn, .gold-btn {
+    background: linear-gradient(120deg, #f4df9a, #b58a32);
+    color: #080808;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 3px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-btn:hover, .gold-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px #d6b45c55;
+}
+
+.hero {
+    min-height: 620px;
+    padding: 120px 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+    radial-gradient(ellipse at center, #332817 0%, #15100a 35%, #080808 75%);
+}
+
+.tag {
+    color: var(--gold);
+    border: 1px solid #80632d;
+    padding: 9px 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(40px, 7vw, 78px);
+    color: var(--light-gold);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 620px;
+    color: #b7b1a5;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.outline-btn {
+    border: 1px solid var(--gold);
+    padding: 13px 24px;
+    color: var(--light-gold);
+    text-decoration: none;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.section {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+    color: var(--light-gold);
+    margin-bottom: 18px;
+}
+
+.section-desc {
+    color: #999;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+.market-card {
+    max-width: 750px;
+    margin: auto;
+    background: linear-gradient(145deg, #19150e, #101010);
+    border: 1px solid #70572b;
+    border-radius: 8px;
+    padding: 35px;
+}
+
+.market-card h3 {
+    color: var(--light-gold);
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.market-card p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.market-status {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid #70572b;
+    padding: 8px 16px;
+    margin-top: 22px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.feature {
+    padding: 35px 22px;
+    background: var(--card);
+    border: 1px solid #302619;
+    border-radius: 6px;
+    transition: .3s;
+}
+
+.feature:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.feature .symbol {
+    font-size: 30px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    color: var(--light-gold);
+    margin-bottom: 13px;
+    font-size: 17px;
+}
+
+.feature p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.join {
+    background: linear-gradient(120deg, #211a0d, #100e09);
+    border-top: 1px solid #594421;
+    border-bottom: 1px solid #594421;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 8%;
+    color: #777;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 90px 6%;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo"><span>WT</span></div>
+        <div class="brand-name">WOLFTRADER</div>
+    </div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#market">MARKET</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+        <a class="nav-btn" href="login.html">MEMBER LOGIN</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="tag">INDIAN MARKET INSIGHTS</div>
+
+    <h1>WOLFTRADER</h1>
+
+    <p>
+        A focused platform for Nifty market direction updates.
+        Explore market insights through a clean and professional
+        member experience.
+    </p>
+
+    <div class="hero-buttons">
+        <a class="gold-btn" href="signup.html">BECOME A MEMBER</a>
+        <a class="outline-btn" href="#market">EXPLORE PLATFORM</a>
+    </div>
+</section>
+
+<section class="section" id="market">
+    <div class="section-label">OUR MARKET FOCUS</div>
+    <h2>NIFTY 50</h2>
+
+    <p class="section-desc">
+        Focused on Indian market direction and Nifty 50 updates.
+        Members can access published updates after account approval.
+    </p>
+
+    <div class="market-card">
+        <h3>NIFTY MARKET UPDATES</h3>
+        <p>
+            Access member-only market direction updates
+            through your approved WOLFTRADER account.
+        </p>
+        <div class="market-status">MEMBERS ONLY ACCESS</div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="section-label">WHY WOLFTRADER</div>
+    <h2>Built Around Clarity</h2>
+
+    <p class="section-desc">
+        A simple and organized platform designed to make
+        market updates accessible to approved members.
+    </p>
+
+    <div class="features">
+        <div class="feature">
+            <div class="symbol">◇</div>
+            <h3>Focused Updates</h3>
+            <p>Nifty market direction updates in one organized place.</p>
+        </div>
+
+        <div class="feature">
+            <div class="symbol">♙</div>
+            <h3>Member Access</h3>
+            <p>Account approval required before accessing member content.</p>
+        </div>
+
+        <div class="feature">
+            <div class="symbol">◈</div>
+            <h3>Website Notifications</h3>
+            <p>View published updates and notifications inside the platform.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section join" id="contact">
+    <div class="section-label">JOIN THE PLATFORM</div>
+    <h2>Your Member Journey Starts Here</h2>
+
+    <p class="section-desc">
+        Create an account and wait for administrator approval
+        to access the member dashboard.
+    </p>
+
+    <a href="signup.html" class="gold-btn">CREATE ACCOUNT</a>
+</section>
+</main>
+
+<footer>
+    <strong>WOLFTRADER</strong>
+    <p>Indian Market | Nifty 50</p>
+    <p>Not SEBI registered. Educational purpose only.</p>
+    <p>Trading involves market risk. This website does not guarantee returns.</p>
+    <p>© 2026 WOLFTRADER. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
